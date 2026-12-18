@@ -1,0 +1,32 @@
+[project]
+name = "gesturecatcher"
+version = "0.1.0"
+description = "Detección de gestos de manos, cara y cuerpo con Python, OpenCV y MediaPipe"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Claude Sonnet 5.5", email = "noreply@anthropic.com" },
+    { name = "Rodrigo Fuentealba Cartes", email = "devrfc83@gmail.com" },
+]
+requires-python = ">=3.12"
+dependencies = ["mediapipe>=1.5.0", "numpy>=2.5.5", "opencv-python>=5.1.0.95"]
+
+[project.scripts]
+gesturecatcher = "gesturecatcher.app:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.17.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gesturecatcher"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
